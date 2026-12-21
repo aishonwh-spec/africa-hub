@@ -1,0 +1,19 @@
+(()=>{
+const SRC={c:['소비자가 만드는 신문','https://www.consumernews.co.kr/news/articleView.html?idxno=766313'],t:['더팩트 2026.2.11','https://news.tf.co.kr/read/ogmeta/2292372.htm'],s:['중소기업투데이','http://www.sbiztoday.kr/news/articleView.html?idxno=27231'],n:['STN NEWS','https://www.stnsports.co.kr/news/articleView.html?idxno=324677'],k:['kbeauty-shop.eu','https://kbeauty-shop.eu/']};
+/* [제목, title, 내용, text, 출처] */
+const F=[
+['제품이 먼저, 법인은 나중','Products first, subsidiary later','박한길 회장은 법인을 먼저 세우지 않고, 제품 소비자가 수만~수십만 명 생기면 뒤따라 법인을 설립한다고 설명했습니다. 판매 조직보다 제품 경쟁력이 앞선다는 전략입니다.','Chairman Park says Atomy does not open a subsidiary first: it follows once tens or hundreds of thousands of consumers use the products.','c'],
+['모로코와 방글라데시 사례','Morocco and Bangladesh','회사 설명에 따르면 법인 설립 전 모로코에 약 10만 명, 방글라데시에 약 20만~30만 명의 소비자가 있었습니다.','According to the company, before any subsidiary there were about 100,000 consumers in Morocco and 200,000-300,000 in Bangladesh.','c'],
+['GSGS의 뜻','What GSGS means','어느 나라 제품이 품질과 가격에서 세계 경쟁력이 있으면 사서 그 나라와 세계 시장에 판매한다는 전략입니다.','Buy competitive local products and sell them both at home and worldwide.','c'],
+['2030년 확장 계획','Plan to 2030','2030년까지 파나마·페루·칠레·모로코 등에서 소프트 론칭을 추진해 중남미·아프리카로 넓힌다고 발표했습니다. 이 발표의 국가 목록에 나이지리아·가나는 없습니다.','Soft launches in Panama, Peru, Chile, Morocco and others by 2030. Nigeria and Ghana are not in the list.','t'],
+['글로벌 규모','Global reach','2026년 2월 안내자료 기준 해외 법인 27개와 통합회원 92개국, 모두 119개국에 소비자 접점이 있다고 보도됐습니다. 통합회원 국가는 공식 법인 진출국과 다릅니다.','Reported: 27 overseas subsidiaries plus 92 integrated-membership countries, 119 in total. The latter are not official markets.','s'],
+['1품 1사와 현금 지급','One supplier, fast payment','한 품목에 협력사 한 곳을 두고, 납품대금을 7일 안에 현금으로 지급한다고 소개됐습니다.','One supplier per item, paid in cash within seven days.','n'],
+['나눔과 교육','Giving and education','회사 발표: 2009년 이후 누적 기부 약 1,400억 원, 2025년 세미나 참석 연 약 35만 명. 모두 한국 중심의 실적입니다.','Company figures: about KRW 140 billion donated since 2009; about 350,000 seminar attendances a year. Mainly Korea.','t'],
+['모로코 소프트 론칭 일정','Morocco soft launch date','2026년 10월 6일로 안내한 곳은 공식 사이트가 아닌 제3자 페이지입니다. 실제 운영 상태는 본사에 확인하세요.','The 6 October 2026 date comes from a third-party page, not an official site. Confirm with the company.','k']];
+const s=document.createElement('section');s.id='facts';
+s.innerHTML=`<h2>${L(['출처로 확인한 애터미의 아프리카 방향','Atomy and Africa: sourced facts'])}</h2><p>${L(['각 항목의 출처를 눌러 원문을 볼 수 있습니다. 보도와 회사 발표를 옮긴 것이며, 독립적으로 검증한 통계는 아닙니다. 확인일: 2026년 12월 21일.','Open each source for the original. These are press reports and company statements, not independent audits. Checked 21 December 2026.'])}</p><div class="grid">`+F.map(f=>`<div class="c"><h3>${L(f)}</h3><p>${L(f.slice(2))}</p><a class="btn" target="_blank" rel="noopener" href="${SRC[f[4]][1]}">${SRC[f[4]][0]}</a></div>`).join('')+'</div>'+
+`<h3>${L(['나이지리아·가나에 주는 의미 (이 앱의 해석)','What it means for Nigeria and Ghana (our reading)'])}</h3>`+li(L(['본사의 방식은 소비자 수요가 먼저이므로, 조직 모집보다 제품이 현지에 맞는지 알아보는 일이 우선입니다./통합회원 가입 가능 여부는 나라별로 본사에 확인해야 하며, 가입이 가능해도 판매 허가를 뜻하지 않습니다./가격·배송비·인허가를 조사해 근거 있는 시장 자료를 만드는 것이 지금 할 수 있는 일입니다./진출 일정은 발표되기 전까지 약속하지 않습니다.','Demand comes first, so test product fit before building any team./Ask the company whether integrated sign-up is open in each country; it is not a sales permit./Research price, delivery and permits now./Promise no launch date until one is announced.']))+
+`<h3>${L(['아직 확인하지 못한 것','Not confirmed'])}</h3>`+li(L(['나이지리아·가나 진출 일정과 통합회원 가능 여부/남아프리카공화국·에티오피아 진출 계획(첨부 문서에만 있음)/첨부 문서의 수당·직급·센터 조건의 최신 여부','Nigeria and Ghana launch dates and sign-up status/South Africa and Ethiopia plans (only in the source files)/Whether bonus, rank and centre rules are current']));
+$('#africa').after(s);
+const a=document.createElement('a');a.href='#facts';a.textContent=L(['확인된 사실','Facts']);$('nav a').after(a);
+})();
