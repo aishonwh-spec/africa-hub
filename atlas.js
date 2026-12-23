@@ -1,9 +1,10 @@
 /* 아프리카 지도: 말풍선(인구통계)과 국가 소개 화면 (#country-ISO3) */
 (()=>{
 const ST={NGA:['n',['주 생산 거점 (예정)','Planned main hub']],GHA:['g',['시범 사업 거점 (예정)','Planned pilot hub']]};
+if(LANG=='km'&&Intl.DisplayNames){const R=new Intl.DisplayNames(['km'],{type:'region'});Object.values(CTY).forEach(d=>{const c=[...d.flag].map(x=>String.fromCharCode(x.codePointAt(0)-127397)).join('');if(/^[A-Z]{2}$/.test(c))d.n[1]=R.of(c)})}
 const ids=Object.keys(CTY),T=(a,b)=>L([a,b]),nm=i=>L(CTY[i].n);
 const fmtPop=v=>{if(!v)return T('자료 없음','No data');const n=v[0];
-if(EN)return n>=1e6?(n/1e6).toFixed(1)+' million':n.toLocaleString();
+if(EN)return n>=1e6?(n/1e6).toFixed(1)+L(['',' million']):n.toLocaleString();
 if(n<1e4)return n.toLocaleString()+'명';
 const man=Math.round(n/1e4),eok=Math.floor(man/1e4),r=man%1e4;
 return '약 '+(eok?eok+'억 ':'')+(r?r.toLocaleString()+'만':'')+' 명'};
