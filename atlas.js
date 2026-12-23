@@ -1,7 +1,6 @@
 /* 아프리카 지도: 말풍선(인구통계)과 국가 소개 화면 (#country-ISO3) */
 (()=>{
-const ST={MAR:['m',['애터미 진출국 · 2026년 10월 소프트 론칭 안내','Atomy market · soft launch announced for Oct 2026']],
-NGA:['n',['진출 준비국 · 메인 거점','Preparing · main hub']],GHA:['g',['진출 준비국 · 확장 거점','Preparing · expansion hub']]};
+const ST={NGA:['n',['주 생산 거점 (예정)','Planned main hub']],GHA:['g',['시범 사업 거점 (예정)','Planned pilot hub']]};
 const ids=Object.keys(CTY),T=(a,b)=>L([a,b]),nm=i=>L(CTY[i].n);
 const fmtPop=v=>{if(!v)return T('자료 없음','No data');const n=v[0];
 if(EN)return n>=1e6?(n/1e6).toFixed(1)+' million':n.toLocaleString();
@@ -44,7 +43,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 const FULL=[-36,-4,425,385];let v=[...FULL];
 const root=document.getElementById('atlas'),isl=['GMB','CPV','COM','MUS','STP','SYC'];
 const ORDER=[...MAP].sort((a,b)=>(a[0] in ST)-(b[0] in ST));
-root.innerHTML=`<div class="lg">${Object.entries(ST).map(([i,[c]])=>`<button data-go="${i}"><i style="background:var(--c${c})"></i>${nm(i)} · ${c=='m'?T('진출','entered'):T('준비','preparing')}</button>`).join('')}</div>
+root.innerHTML=`<div class="lg">${Object.entries(ST).map(([i,[c]])=>`<button data-go="${i}"><i style="background:var(--c${c})"></i>${nm(i)} · ${c=='m'?T('거점','hub'):T('거점','hub')}</button>`).join('')}</div>
 <div class="box"><svg role="group" aria-label="${T('아프리카 지도','Map of Africa')}">${ORDER.map(([i,d])=>`<path class="co ${ST[i]?ST[i][0]:''}" data-i="${i}" d="${d}" tabindex="0" role="link" aria-label="${nm(i)}"/>`).join('')}${isl.map(i=>`<circle class="co" data-i="${i}" cx="${CTY[i].xy[0]}" cy="${CTY[i].xy[1]}" r="5" fill-opacity=".85"/>`).join('')}<g></g></svg>
 <div class="zm"><button data-z="in" aria-label="${T('확대','Zoom in')}">＋</button><button data-z="out" aria-label="${T('축소','Zoom out')}">－</button><button data-z="all">${T('전체','All')}</button><button data-z="wa">${T('서부','West')}</button></div><div class="tip" hidden></div></div>
 <p><small>${T('PC: 마우스를 올리면 인구통계, 누르면 소개 화면. 휴대전화: 한 번 누르면 말풍선, 한 번 더 누르거나 말풍선을 누르면 소개 화면.','Hover for figures and click to open. On phones tap once for figures, then tap again (or tap the bubble) to open.')}</small></p>
@@ -90,10 +89,7 @@ new ResizeObserver(()=>{hide();view()}).observe(svg);view();
 /* ---------- 국가 소개 화면 ---------- */
 const main=document.querySelector('main'),page=document.createElement('div');page.id='cpage';page.hidden=true;main.after(page);
 const ranked=ids.filter(i=>CTY[i].pop&&i!='ESH').sort((a,b)=>CTY[b].pop[0]-CTY[a].pop[0]);
-const note=i=>{const link=(h,a,b)=>`<a class="btn" href="#${h}">${T(a,b)}</a> `;
-if(i=='NGA'||i=='GHA')return `<h2>${T('애터미 진출 준비','Preparing for Atomy')}</h2><div class="warn">${T('공식 진출 전 준비 단계입니다. 현지 판매·수입·사업자 모집은 공식 법인 오픈과 인허가 확인 뒤에 해야 합니다.','Pre-launch. No selling, importing or recruiting until Atomy officially opens and permits are confirmed.')}</div><p>${link(i=='NGA'?'ng':'gh',i=='NGA'?'나이지리아 거점 정보':'가나 거점 정보',i=='NGA'?'Nigeria hub':'Ghana hub')}${link('why','왜 아프리카','Why Africa')}${link('contact','문의하기','Contact')}</p>`;
-if(i=='MAR')return `<h2>${T('애터미 진출 현황','Atomy status')}</h2><div class="warn">${T('2026년 10월 소프트 론칭이 안내됐습니다. 날짜의 출처는 공식 사이트가 아닌 제3자 페이지이므로, 실제 운영 상태는 본사에 확인하세요.','A soft launch was announced for October 2026. The date comes from a third-party page, so confirm current status with Atomy.')}</div><p>${link('facts','출처 확인하기','See sources')}${link('contact','문의하기','Contact')}</p>`;
-return `<div class="warn">${T('이 앱에서 애터미 진출국이나 준비국으로 다루는 나라가 아닙니다. 최신 상황은 본사에 확인하세요.','This app does not list this country as an Atomy market or target. Check with the company for the latest.')}</div>`};
+const note=i=>['NGA','GHA'].includes(i)?`<h2>${T('아리랑 사업 계획','Arirang plan')}</h2><div class="warn">${T('계획 단계입니다. 허가와 법률 검토 전에는 판매·모집·선입금을 하지 않습니다.','Planning stage. No sales, recruiting or deposits before permits and legal review.')}</div><p><a class="btn" href="#d-${i=='NGA'?'nigeria':'ghana'}">${T('생활·경제·문화·특산물 자세히','Life, economy, culture')}</a> <a class="btn" href="#farm">${T('농장','Farm')}</a> <a class="btn" href="#products">${T('상품','Products')}</a> <a class="btn" href="#ramen">${T('라면','Ramen')}</a> <a class="btn" href="#contact">${T('문의','Contact')}</a></p>`:`<div class="warn">${T('아리랑의 거점 국가가 아닙니다.','Not an Arirang hub country.')}</div>`;
 function render(i){const d=CTY[i],st=ST[i],t=L([d.ko,d.en]),r=ranked.indexOf(i);
 page.innerHTML=`<button id="back">← ${T('지도로 돌아가기','Back to map')}</button><h1>${d.flag} ${nm(i)}</h1>${st?`<span class="badge ${st[0]}">${L(st[1])}</span>`:''}<p>${t[4]}</p>
 <h2>${T('인구통계','Demographics')}</h2><div class="st">${stats(d).map(([a,b,raw])=>`<div class="c"><small>${a}</small><b>${b}</b>${yr(raw)}</div>`).join('')}</div>
@@ -103,9 +99,16 @@ ${r<0?'':`<p>${T(`아프리카 ${ranked.length}개국 중 인구 ${r+1}위`,`Pop
 page.querySelector('#back').onclick=()=>{if(inApp)history.back();else location.hash='africa'}}
 let inApp=false,lastY=0;
 addEventListener('scroll',()=>{if(!main.hidden)lastY=scrollY},{passive:true});
-function route(first){const h=location.hash.slice(1),m=h.match(/^country-([A-Z]{3})$/),was=!page.hidden;
+let fromHash='';
+function detail(k){const d=DETAIL[k];page.innerHTML=`<button id="back">← ${T('돌아가기','Back')}</button><h1>${L(d.t)}</h1>`+d.h();
+page.querySelector('#back').onclick=()=>{if(inApp)history.back();else location.hash='home'}}
+function route(first,e){const h=location.hash.slice(1),m=h.match(/^country-([A-Z]{3})$/),dm=h.match(/^d-(\w+)$/),was=!page.hidden;
+if(first&&first.oldURL&&!was)fromHash=(first.oldURL.split('#')[1]||'');
+if(dm&&DETAIL[dm[1]]){if(first!==true)inApp=true;detail(dm[1]);main.hidden=true;page.hidden=false;scrollTo({top:0,behavior:'instant'});return}
 if(m&&CTY[m[1]]){if(first!==true)inApp=true;render(m[1]);main.hidden=true;page.hidden=false;scrollTo({top:0,behavior:'instant'})}
 else if(was){page.hidden=true;main.hidden=false;
-requestAnimationFrame(()=>{if(h=='africa'&&lastY)scrollTo({top:lastY,behavior:'instant'});else document.getElementById(h||'africa')?.scrollIntoView({behavior:'instant'})})}}
+requestAnimationFrame(()=>{if(h==fromHash&&lastY)scrollTo({top:lastY,behavior:'instant'});else document.getElementById(h||'africa')?.scrollIntoView({behavior:'instant'})})}}
 addEventListener('hashchange',route);route(true);
+addEventListener('keydown',e=>{if(e.key!='Escape'||e.isComposing)return;const nav=document.getElementById('nav');if(nav.classList.contains('o')){nav.classList.remove('o');return}if(!page.hidden)page.querySelector('#back')?.click()});
+const hd=document.querySelector('header'),setTop=()=>document.documentElement.style.setProperty('--hh',hd.offsetHeight+'px');new ResizeObserver(setTop).observe(hd);setTop();
 })();
